@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.python-version
+.venv/
+venv/
+env/
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+*.egg-info/
+dist/
+build/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# llama.cpp local artifacts
+llama.cpp/
+*.log
+*.tmp
+
+# Large model / binaries (local runtime artifacts)
+*.gguf
+qwen3.5-0.8b-q4.gguf
+llama-cli
+llama-server
+
+# Optional generated datasets/checkpoints
+*.jsonl
+checkpoints/
+outputs/
