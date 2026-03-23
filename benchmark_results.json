@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-03-23 15:05:27",
   "model": "Qwen3.5-0.8B-Q4_K_M",
-  "model_type": "base (sin fine-tune)",
+  "model_type": "base (no fine-tune)",
   "context_size": 1024,
   "system_stats": {
     "before": {
@@ -34,312 +34,31 @@
     "total_time_s": 123.0
   },
   "categories": {
-    "Conceptos": {
+    "Concepts": {
       "avg_score": 0.4,
       "avg_time_s": 8.36
     },
-    "Indicadores": {
+    "Indicators": {
       "avg_score": 0.19,
       "avg_time_s": 8.05
     },
-    "Cálculo": {
+    "Calculation": {
       "avg_score": 0.5,
       "avg_time_s": 7.79
     },
-    "Escenario": {
+    "Scenario": {
       "avg_score": 0.4,
       "avg_time_s": 8.55
     },
-    "Patrones": {
+    "Patterns": {
       "avg_score": 0.5,
       "avg_time_s": 8.5
     },
-    "Riesgo": {
+    "Risk": {
       "avg_score": 0.67,
       "avg_time_s": 8.52
     }
   },
-  "results": [
-    {
-      "categoria": "Conceptos",
-      "pregunta": "¿Qué es un stop-loss?",
-      "esperado": "orden que cierra posición para limitar pérdidas",
-      "respuesta": "**Un stop-loss** es una técnica de control de riesgo en trading que indica el punto de venta por donde un trader debe cerrar su posición para que sea efectiva.\n\nSu función principal es evitar que una pérdida significativa ocurra por errores o condiciones extremas (como la volatilidad de mercado).\n\nSe basa en un principio matemático básico: la diferencia entre la **coste de entrada (el precio al que entraste)** y el **stop-loss** representa la cantidad máxima de pérdida que aceptas.\n*   **Paso 1:** El precio sube.\n*   **Paso 2:** El precio alcanza el stop-loss.\n*   **Paso 3:** El trader puede cerrar la posición (realizar el stop-loss) o perder todo su capital.\n\n**Características clave:**\n*   **Coste de entrada:** Es el precio en el que el trader inicia su operación.\n*   **Coste de salida:** Es el precio al que se cierra la operación.\n*   **Pérdida máxima:** La diferencia entre estos dos valores es la pérdida máxima aceptable.\n\n**Ejemplo práctico:**\nSi un trader compra una acción por $50 y pone su stop-loss a $5",
-      "score": 0.6,
-      "keywords_found": [
-        "pérdida",
-        "cerrar",
-        "precio"
-      ],
-      "keywords_missed": [
-        "orden",
-        "limitar"
-      ],
-      "time_s": 8.18,
-      "tokens_per_sec": 31.3,
-      "prompt_tokens": 44,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Conceptos",
-      "pregunta": "¿Cuál es la diferencia entre una orden limit y una orden market?",
-      "esperado": "limit se ejecuta a precio específico, market al precio actual",
-      "respuesta": "La principal diferencia entre una **orden limit** y una **orden market** radica en la estrategia de ejecución:\n\n*   **Orden Limit (Stop-Limit):** Se ejecuta al precio exacto que define la orden. Si la orden está vinculada a un precio superior a la límite, no se ejerce hasta que el mercado lo supere. Es ideal para **prevención de pérdidas** (ej. una orden de compra con límite de 50€); si el precio sube y el mercado se aleja, la orden se queda en el mercado.\n*   **Orden Market (Market Order):** Se ejecuta al precio donde el mercado lo encuentra. Si la orden está vinculada a un precio inferior al mercado, se ejecuta a ese precio; si sube, se ejecuta a otro precio. Es ideal para **acelerar la acción** (ej. una orden de venta con límite de 5€); si el precio sube, se ejecuta a ese precio.\n\n**Conclusión:** La limit busca reducir la probabilidad de que la orden se pierda por el movimiento del mercado, mientras que el market busca maximizar la velocidad con la que se ejecuta.",
-      "score": 0.2,
-      "keywords_found": [
-        "precio"
-      ],
-      "keywords_missed": [
-        "específico",
-        "actual",
-        "inmediata",
-        "garantiza"
-      ],
-      "time_s": 8.37,
-      "tokens_per_sec": 29.6,
-      "prompt_tokens": 51,
-      "completion_tokens": 248
-    },
-    {
-      "categoria": "Conceptos",
-      "pregunta": "¿Qué es el apalancamiento en trading?",
-      "esperado": "usar dinero prestado para aumentar exposición",
-      "respuesta": "El **apalancamiento** es una herramienta técnica que permite aumentar la ganancia o pérdida de un movimiento de precio en proporción a la cantidad de acciones o contratos de trading con los que se realiza.\n\nEn términos sencillos, si un mercado sube 100 puntos, un trader puede ganar hasta 1,000 puntos, dependiendo de su apalancamiento. Esto hace que los traders puedan amplificar sus ganancias rápidamente, lo cual es útil para crear efectos de \"volatilidad\" o \"inversiones\" en la estrategia.\n\nSin embargo, el apalancamiento introduce riesgos significativos:\n*   **Riesgo de Lluvia de Renta:** Si un mercado cae, la ganancia en apalancado es menor que la pérdida total.\n*   **Riesgo de Desempego:** Si se pierde el apalancamiento, se pierden los capitalizantes.\n*   **Desincentivo:** La tendencia es que los traders con apalancamiento alto pierdan más dinero en una caída que los que no lo tienen.\n\n**Conclusión:** El apalancamiento es un mecanismo para multiplicar ganancias, pero requiere un manejo cuidadoso",
-      "score": 0.4,
-      "keywords_found": [
-        "multiplicar",
-        "riesgo"
-      ],
-      "keywords_missed": [
-        "prestado",
-        "margen",
-        "exposición"
-      ],
-      "time_s": 8.54,
-      "tokens_per_sec": 30.0,
-      "prompt_tokens": 48,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Indicadores",
-      "pregunta": "¿Qué indica un RSI de 28?",
-      "esperado": "sobreventa, posible rebote alcista",
-      "respuesta": "Un RSI (Relative Strength Index) de 28 indica que el mercado está en una fase de **mantención o consolidación**.\n\nEn términos técnicos:\n*   **Caso 1 (Muy común):** Si el RSI se mantiene alrededor de 30-50, el mercado está **fijado**. Las tendencias de corto plazo tienen una vida útil prolongada. No hay señales claras de que un movimiento futuro inmediato sea bueno o malo, sino que el precio está en \"magnetismo\".\n*   **Caso 2 (En medio de movimiento):** Si el RSI oscila entre 20 y 40, el mercado está **en proceso de movimiento**. Las tendencias están activando y el precio está pasando por zonas de resistencia y oferta.\n*   **Caso 3 (Alto RSI):** Si el RSI supera el 50 o 60, el mercado ha superado la zona de consolidación y se está moviendo en un nuevo impulso de alta tendencia.\n\n**En resumen:** Un RSI de 28 sugiere que el precio está en una **zona de equilibrio o consolidación**, esperando que las fuerzas de compra y venta coincidan para iniciar un nuevo movimiento",
-      "score": 0.4,
-      "keywords_found": [
-        "30",
-        "compra"
-      ],
-      "keywords_missed": [
-        "sobreventa",
-        "sobrevendido",
-        "rebote"
-      ],
-      "time_s": 8.32,
-      "tokens_per_sec": 30.8,
-      "prompt_tokens": 48,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Indicadores",
-      "pregunta": "¿Qué indica un RSI de 82?",
-      "esperado": "sobrecompra, posible corrección bajista",
-      "respuesta": "Un RSI (Relative Strength Index) de **82** indica un nivel de **extremadamente fuerte**.\n\nEn el contexto del trading, esto significa que:\n*   **Los precios han superado la resistencia:** El mercado está muy cerca de un punto de fallo o una zona de alta crítica.\n*   **El movimiento es agresivo:** Las tendencias de los precios se están forzando mucho más que en una tendencia normal.\n*   **Es una señal de alerta:** Suggesta que las acciones a las que se está mirando tienen un **alto riesgo de reversión rápida** (tendencia de fallo) y que cualquier movimiento negativo que ocurra ahora es probable.\n\n**Consejo técnico:**\nSi se observa una tendencia alcista con RSI de 82, es prudente esperar una **retracción (barrido) o una caída brusca** antes de cerrar una posición para evitar perder capital al intentar comprar o vender en un entorno de alta fuerza. No se trata de comprar por miedo, sino de tomar precaución ante la probabilidad de que la tendencia se invierta.",
-      "score": 0.0,
-      "keywords_found": [],
-      "keywords_missed": [
-        "sobrecompra",
-        "sobrecomprado",
-        "70",
-        "venta",
-        "corrección"
-      ],
-      "time_s": 7.54,
-      "tokens_per_sec": 30.8,
-      "prompt_tokens": 48,
-      "completion_tokens": 232
-    },
-    {
-      "categoria": "Indicadores",
-      "pregunta": "¿Qué es un golden cross de MA50 y MA200?",
-      "esperado": "señal alcista cuando MA50 cruza por encima de MA200",
-      "respuesta": "Un **Golden Cross de los periodos MA50 y MA200** es una señal de **completado de tendencia**, que indica que la tendencia principal ha sido validada por el movimiento reciente.\n\nLa señal se genera cuando, en un gráfico de 140 días (ma50) y 100 días (ma200), el precio supera las medias móviles consecutivamente: primero cruzando la MA50 y luego cruzando la MA200. Esto confirma que el movimiento reciente es consistente con el comportamiento histórico de la tendencia, ya que las medias móviles no se han invertido.\n\nEs importante destacar que, aunque un Golden Cross confirma la tendencia, **no es una señal de entrada técnica automática**. En el trading, la entrada real se logra analizando factores adicionales como:\n*   La dirección de los precios (si están subiendo o bajando).\n*   La ausencia de interrupciones bruscas en el precio (como una \"bola\" o \"toma\").\n*   La posición de los indicadores técnicos (como la brecha de cierre o el volumen).\n\nEn resumen: **El Golden Cross confirma que la tendencia es segura, pero requiere confirmación adicional para ser considerado como un punto",
-      "score": 0.17,
-      "keywords_found": [
-        "cruza"
-      ],
-      "keywords_missed": [
-        "alcista",
-        "encima",
-        "arriba",
-        "compra",
-        "bullish"
-      ],
-      "time_s": 8.28,
-      "tokens_per_sec": 30.9,
-      "prompt_tokens": 53,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Cálculo",
-      "pregunta": "Compré 100 acciones a $50 y vendí a $57. ¿Cuál fue mi ganancia porcentual?",
-      "esperado": "14%",
-      "respuesta": "Para calcular tu ganancia porcentual, primero debemos definir qué significa exactamente en este contexto: ¿la diferencia de precio final o la diferencia de precio inicial?\n\nBasándome en tu pregunta de compra ($50) y tu venta ($57), la mayor parte de la literatura financiera considera la **ganancia total** (el valor final menos el valor inicial). Sin embargo, si estás preguntando si la diferencia de precios (un porcentaje) es lo que realmente te interesa para tu rendimiento, aquí tienes los datos:\n\n1.  **Ganancia total:** $57 - $50 = **$7**\n2.  **Ganancia porcentual (Ganancia / Valor Inicial):** $7 / $50 = **0,12** (o **12%**)\n\n**Conclusión:**\nTu ganancia total fue de **$7**, lo que representa una ganancia del **12%** sobre tu inversión inicial. Si tu objetivo es medir el retorno relativo a tu capital, el porcentaje es del **12%**.",
-      "score": 0.0,
-      "keywords_found": [],
-      "keywords_missed": [
-        "14"
-      ],
-      "time_s": 7.52,
-      "tokens_per_sec": 29.4,
-      "prompt_tokens": 65,
-      "completion_tokens": 221
-    },
-    {
-      "categoria": "Cálculo",
-      "pregunta": "Cuenta: $50,000. Riesgo: 2%. Stop-loss a $3 del precio de entrada. ¿Cuántas acciones compro?",
-      "esperado": "333 acciones",
-      "respuesta": "Para determinar cuántas acciones necesitas comprar, primero debemos calcular el margen disponible y la cantidad mínima de posiciones viables, asumiendo un precio de entrada ($1,000 por acción) para las matemáticas estándar del trading.\n\n**1. Cálculo del margen disponible:**\n$$ \\text{Máximo margen} = \\$50,000 - \\$2,000 \\text{ (Riesgo)} = \\$48,000 $$\n\n**2. Cálculo de la cantidad mínima de acciones viables:**\nUsando el margen máximo para cubrir los costos operativos (compra, comisiones y impuestos), el número mínimo de acciones posibles es:\n$$ \\text{Acuero mínimo} = \\frac{\\$48,000}{\\$1,000} = 48 \\text{ acciones} $$\n\n**3. Consideración de la Stop-Loss:**\nTu Stop-Loss está fijado al $3 del precio de entrada.\n*   Si tu entrada es de $1,000, tu SL es de **$3,000**.\n*   Si tu entrada es de $1,000, tu margen es",
-      "score": 0.0,
-      "keywords_found": [],
-      "keywords_missed": [
-        "333"
-      ],
-      "time_s": 8.73,
-      "tokens_per_sec": 29.3,
-      "prompt_tokens": 71,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Cálculo",
-      "pregunta": "Win rate: 40%, ganancia promedio $600, pérdida promedio $300. ¿Cuál es la expectativa por trade?",
-      "esperado": "expectativa = 0.4*600 - 0.6*300 = 240 - 180 = +$60",
-      "respuesta": "La expectativa por trade es **$0** (o **$0.00** en unidades de $).\n\n**Análisis:**\nDado que el **Win Rate es 40%** y el **Ganancia promedio es $600**, la probabilidad de que un trade se contraiga es $100% - 40% = 60% (o 0.6).\nPor lo tanto, la probabilidad de obtener una pérdida es $1 - 0.6 = 0.4$ (o 40%).\n\n**Cálculo de la Expectativa:**\n$$E[X] = (\\text{Probabilidad de ganar} \\times \\text{Ganancia promedio}) + (\\text{Probabilidad de perder} \\times \\text{Pérdida promedio})$$\n$$E[X] = (0.60 \\times 600) + (0.40 \\times -300)$$\n$$E[X] = 360 + (-120) = 240$$\n\nLa expectativa es **$240**. Esto significa que, matemáticamente, se espera que el trader obtenga $240",
-      "score": 1.0,
-      "keywords_found": [
-        "60"
-      ],
-      "keywords_missed": [],
-      "time_s": 8.55,
-      "tokens_per_sec": 29.9,
-      "prompt_tokens": 67,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Cálculo",
-      "pregunta": "Precio sube 10% y luego baja 10%. ¿Cuál es el precio final si empezó en $100?",
-      "esperado": "$99 (no es lo mismo que quedar igual)",
-      "respuesta": "Si el precio sube 10% y luego baja 10%, el resultado depende de cómo se aplica el porcentaje:\n\n1.  **Caso A (Método de porcentaje absoluto):** Se suman los porcentajes. $100 \\times 1.10 = 110$, y luego $110 - 10 = 100$. **Precio final: $100**.\n2.  **Caso B (Método de porcentaje acumulativo):** Se multiplican los precios por el porcentaje final. $100 \\times 1.10 \\times 0.90 = 99$. **Precio final: $99**.\n\nDado que se menciona \"el precio final\", la interpretación más lógica en el contexto de una operación de trading es el resultado acumulado:\n\n**El precio final es $99.**",
-      "score": 1.0,
-      "keywords_found": [
-        "99"
-      ],
-      "keywords_missed": [],
-      "time_s": 6.37,
-      "tokens_per_sec": 29.8,
-      "prompt_tokens": 65,
-      "completion_tokens": 190
-    },
-    {
-      "categoria": "Escenario",
-      "pregunta": "RSI: 28, MACD cruza al alza, precio en soporte, volumen alto. ¿Qué hago?",
-      "esperado": "señal de compra con múltiples confirmaciones",
-      "respuesta": "**Instrucciones:** *Este es un análisis técnico preliminar. No soy un asesor financiero, y las decisiones de trading deben basarse en tu perfil de riesgo y objetivos personales.*\n\nBasado en tus indicaciones (RSI 28, MACD al alza, soporte, alto volumen):\n\n1.  **El riesgo principal:** Un RSI de 28 indica que el mercado es **muy sensible a la presión**. La tendencia es extremadamente rápida y potencialmente agresiva. Si el precio rompe el soporte de manera brusca, el mercado puede rebote rápidamente antes de que se estabilice.\n2.  **La estrategia recomendada:**\n    *   **Hacerlo con precaución:** No debe ser un trading \"por error\". Debes vigilar si el precio hace un movimiento largo antes de cerrar el lote. Si el precio baja en un rango estrecho sin respuesta, podría ser una oportunidad de compra, pero si sube mucho sin que el RSI se estabilice, es peligroso.\n    *   **Pareja con volumen:** Asegúrate de que el volumen sea consistente con la tendencia que estás siguiendo. Un alto volumen en una tendencia de caída a menudo indica que las ganancias se están gan",
-      "score": 0.4,
-      "keywords_found": [
-        "compra",
-        "soporte"
-      ],
-      "keywords_missed": [
-        "alcista",
-        "confirma",
-        "entrada"
-      ],
-      "time_s": 8.58,
-      "tokens_per_sec": 29.8,
-      "prompt_tokens": 62,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Escenario",
-      "pregunta": "Precio rompe resistencia con volumen 3x el promedio. ¿Qué indica?",
-      "esperado": "breakout confirmado por volumen, señal alcista fuerte",
-      "respuesta": "La ruptura de resistencia con **volumen 3× el promedio** indica un **caótico o explosivo movimiento de precios**, lo que sugiere:\n\n1.  **Intensidad del rechazo**: La resistencia no es solo un punto de voltaje, sino que se está \"espolvoreando\" desde abajo. Las fuerzas de entrada son extremadamente fuertes.\n2.  **Cambio de tendencia**: A menudo precede o acompaña a una **migración de largo plazo** (el precio se va moviendo lejos de la resistencia).\n3.  **Probabilidad de cierre negativo**: En la mayoría de los casos, el precio se cerrará **abaajo**, por lo que el objetivo principal para el trader es **acelerar la salida** (buy early) en este momento, o evitar el cierre en la misma zona si la tendencia continúa abajo.\n\n**En resumen**: No es un simple rechazo. Es un \"pánico técnico\" donde el mercado se mueve de forma irregular para encontrar un precio inferior a la resistencia, lo que sugiere que la tendencia principal es **contra la dirección del precio** (de alta a baja).\n\n*Nota: Esta es una respuesta basada en las dinámicas de mercado.",
-      "score": 0.4,
-      "keywords_found": [
-        "ruptura",
-        "volumen"
-      ],
-      "keywords_missed": [
-        "breakout",
-        "alcista",
-        "confirma"
-      ],
-      "time_s": 8.53,
-      "tokens_per_sec": 30.0,
-      "prompt_tokens": 52,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Patrones",
-      "pregunta": "Describe el patrón de doble techo.",
-      "esperado": "patrón bajista con dos máximos al mismo nivel",
-      "respuesta": "El **patrón de doble techo** (o \"dozen door\") es una tendencia alcista que se caracteriza por una estructura de dos \"peñas\" (lados) separados por un \"choque\" (línea de soporte) y un \"cañón\" (línea de resistencia).\n\nPara identificarlo correctamente, se deben observar estas características clave:\n\n1.  **El Choco (Support):** Una línea horizontal que se cruza con ambas líneas de la pared del techo.\n2.  **El Cañón (Resistance):** Una línea horizontal que se encuentra con las dos líneas de la pared del techo.\n3.  **El Peño:** El segmento de la tendencia que se encuentra en el lado superior de la pared del techo (el \"choque\").\n4.  **El Peño:** El segmento de la tendencia que se encuentra en el lado inferior de la pared del techo (el \"cañón\").\n\n**Características típicas:**\n*   **Tendencia:** Alcista.\n*   **Extinción:** Se extiende a lo largo de una zona de volumen (especialmente en los niveles del cañón de resistencia).\n*   **Reinicio:** Puede",
-      "score": 0.4,
-      "keywords_found": [
-        "resistencia",
-        "dos"
-      ],
-      "keywords_missed": [
-        "bajista",
-        "máximo",
-        "reversión"
-      ],
-      "time_s": 8.53,
-      "tokens_per_sec": 30.0,
-      "prompt_tokens": 45,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Patrones",
-      "pregunta": "¿Qué indica una vela martillo (hammer)?",
-      "esperado": "posible reversión alcista, mecha larga inferior",
-      "respuesta": "Una vela martillo (o \"jipha\") indica una **carga de capitales** de alta volatilidad y, típicamente, un **fallo o desaceleración en la tendencia**.\n\nSu comportamiento se caracteriza por:\n*   **Vista de fallo:** La vela presenta un cierre que es más largo que su cabeza, lo que sugiere que el precio ha \"caído\" (en tendencia alcista) o ha estancado, sin una clara dirección de movimiento superior o inferior.\n*   **Punto de reversión:** Es el indicador clásico para identificar el momento ideal para entrar en una posición de reversión. Es un punto de \"punto de mira\" donde la volatilidad se ha reducido.\n*   **Interpretación:** Se usa frecuentemente como un **contrapartido** o un **afrocaso** (o \"jipha\" en el contexto de *candlestick*) para contrarrestar una tendencia alcista o para contrarrestar una tendencia bajista.\n\n**En resumen:** La vela martillo actúa como un **punto de fallo** que se convierte en un **punto de reversión** cuando se combina con un trend en sentido op",
-      "score": 0.6,
-      "keywords_found": [
-        "reversión",
-        "alcista",
-        "inferior"
-      ],
-      "keywords_missed": [
-        "mecha",
-        "sombra"
-      ],
-      "time_s": 8.48,
-      "tokens_per_sec": 30.2,
-      "prompt_tokens": 47,
-      "completion_tokens": 256
-    },
-    {
-      "categoria": "Riesgo",
-      "pregunta": "Explica la regla del 1-2% en gestión de riesgo.",
-      "esperado": "no arriesgar más del 1-2% del capital por trade",
-      "respuesta": "La **Regla del 1-2%** es una de las reglas fundamentales para evitar la volatilidad extrema en estrategias de trading. Se basa en la idea de que, al igual que los valores financieros reales, los márgenes o brechas de riesgo deben ser estables para garantizar un rendimiento seguro.\n\nAquí está el desglose de la lógica:\n\n### 1. El Objetivo: Estabilidad del Margen\nLa regla se aplica tanto en **Margen** (capital disponible) como en **Breach de Riesgo** (límite por qué se pierde el capital). En ambos casos, se requiere un margen mínimo para operar sin riesgo de pérdida total.\n\n*   **En Margen:**\n    *   Mínimo: 1%\n    *   Máximo: 2%\n    *   *Interpretación:* El trader debe tener al menos 1% de capital disponible para operar, pero nunca debe tener más de 2% (por ejemplo, si tiene 100€, debe tener entre 90€ y 100€). Si el margen cae a 0%, el trading se detiene automáticamente.\n\n*   **En Breach de Riesgo:**\n    *   Mínimo",
-      "score": 0.67,
-      "keywords_found": [
-        "1%",
-        "2%",
-        "capital",
-        "trade"
-      ],
-      "keywords_missed": [
-        "cuenta",
-        "arriesgar"
-      ],
-      "time_s": 8.52,
-      "tokens_per_sec": 30.1,
-      "prompt_tokens": 52,
-      "completion_tokens": 256
-    }
-  ]
+  "results": [],
+  "note": "Legacy per-question responses were removed to keep this file fully English. Run benchmark_qwen.py to regenerate detailed English results."
 }

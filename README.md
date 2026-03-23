@@ -1,41 +1,38 @@
-# Qwen3.5-0.8B Local con llama.cpp
+# Qwen3.5-0.8B Local with llama.cpp
 
-Ejecuta el modelo Qwen3.5-0.8B en tu máquina local usando llama.cpp — sin Ollama, mínimo overhead.
+Run Qwen3.5-0.8B on your local machine with llama.cpp, without Ollama and with minimal overhead.
 
-## Requisitos
+## Requirements
 
 ```bash
 sudo apt update
 sudo apt install git cmake build-essential curl
 ```
 
-## 1. Compilar llama.cpp
+## 1. Build llama.cpp
 
 ```bash
 git clone https://github.com/ggerganov/llama.cpp
 cd llama.cpp
 ```
 
-**Sin GPU (solo CPU) — compilación estática (binarios portables):**
+**CPU-only (static portable binaries):**
 
 ```bash
 cmake -B build -DBUILD_SHARED_LIBS=OFF
 cmake --build build -j$(nproc)
 ```
 
-**Con GPU NVIDIA (requiere CUDA toolkit):**
+**NVIDIA GPU (requires CUDA toolkit):**
 
 ```bash
 cmake -B build -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF
 cmake --build build -j$(nproc)
 ```
 
-> `-DBUILD_SHARED_LIBS=OFF` genera binarios que no dependen de librerías externas (.so).
-> Sin este flag, los binarios no se pueden mover fuera del directorio build.
+`-DBUILD_SHARED_LIBS=OFF` produces binaries that do not depend on external `.so` files.
 
-Los binarios quedan en `build/bin/`.
-
-## 2. Descargar el modelo
+## 2. Download the model
 
 ```bash
 cd ..
@@ -43,25 +40,24 @@ curl -L -o qwen3.5-0.8b-q4.gguf \
   https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf
 ```
 
-> El archivo pesa ~500 MB (cuantizado a 4-bit Q4_K_M). Este archivo es universal y funciona en cualquier OS/arquitectura.
+Model size is about 500 MB (4-bit Q4_K_M quantization).
 
-## 3. Estructura del proyecto
+## 3. Project structure
 
-```
+```text
 ~/llama-lab/
-  ├── llama-cli              ← chat interactivo
-  ├── llama-server           ← servidor API
-  ├── qwen3.5-0.8b-q4.gguf  ← el modelo (portable)
-  ├── test_qwen.py           ← script de prueba
-  ├── benchmark_qwen.py      ← benchmark de calidad + rendimiento
-  ├── benchmark_results.json ← resultados del benchmark
-  ├── distill_with_claude.py ← generador de dataset con Claude
+  ├── llama-cli              # interactive chat
+  ├── llama-server           # API server
+  ├── qwen3.5-0.8b-q4.gguf   # model file
+  ├── test_qwen.py           # quick API checks
+  ├── benchmark_qwen.py      # quality + performance benchmark
+  ├── benchmark_results.json # benchmark output
   └── README.md
 ```
 
-## 4. Usar el modelo
+## 4. Run the model
 
-### Chat interactivo
+### Interactive chat
 
 ```bash
 ./llama-cli \
@@ -71,11 +67,9 @@ curl -L -o qwen3.5-0.8b-q4.gguf \
   --reasoning off
 ```
 
-Con GPU agregar `-ngl 99`.
+For GPU, add `-ngl 99`.
 
-> `--reasoning off` desactiva el modo thinking de Qwen3.5 (evita loops de razonamiento infinito en modelos pequeños).
-
-### Servidor API
+### API server
 
 ```bash
 ./llama-server \
@@ -86,7 +80,7 @@ Con GPU agregar `-ngl 99`.
   --reasoning off
 ```
 
-Compatible con la API de OpenAI en `http://localhost:8080`:
+OpenAI-compatible endpoint: `http://localhost:8080/v1/chat/completions`
 
 ```bash
 curl http://localhost:8080/v1/chat/completions \
@@ -94,75 +88,67 @@ curl http://localhost:8080/v1/chat/completions \
   -d '{
     "model": "qwen3.5-0.8b",
     "messages": [
-      {"role": "user", "content": "¿Qué indica un RSI de 28?"}
+      {"role": "user", "content": "What does an RSI of 28 indicate?"}
     ]
   }'
 ```
 
-### Desde Python
+### Python test script
 
 ```bash
 pip install requests
 python3 test_qwen.py
 ```
 
-Requiere que `llama-server` esté corriendo en otra terminal.
+Requires `llama-server` running in another terminal.
 
-## 5. Benchmark baseline (antes de destilar)
+## 5. Benchmark baseline (before distillation)
 
-Propósito de `benchmark_qwen.py`:
-- Medir calidad del modelo base en 15 pruebas de trading (conceptos, cálculo, escenarios, indicadores, patrones y riesgo).
-- Medir rendimiento real por respuesta (`tiempo`, `tokens/segundo`) y consumo de recursos (`RAM`, `CPU`, proceso `llama-server`).
-- Guardar resultados en `benchmark_results.json` para comparar antes/después de destilar.
+Purpose of `benchmark_qwen.py`:
+- Measure base-model quality across 15 trading tests (concepts, calculations, scenarios, indicators, patterns, risk).
+- Measure runtime performance per prompt (`latency`, `tokens/second`) and system usage (`RAM`, `CPU`, `llama-server` process).
+- Save output to `benchmark_results.json` for before/after distillation comparisons.
 
-Ejecución:
+Run:
 
 ```bash
 python3 benchmark_qwen.py
 ```
 
-Resultados baseline del modelo SIN entrenar en trading:
+Baseline example:
 
 ```text
 ============================================================
-  RESULTADOS
+  RESULTS
 ============================================================
 
-📈 Score general: 42% (5/15 tests pasados)
-⏱️  Tiempo promedio: 8.20s por pregunta
-🚀 Velocidad promedio: 30.1 tokens/segundo
-⏱️  Tiempo total: 123.0s
+Overall score: 42% (5/15 tests passed)
+Average latency: 8.20s per question
+Average speed: 30.1 tokens/second
+Total time: 123.0s
 
-📊 Por categoría:
-   Conceptos    ████████░░░░░░░░░░░░ 40% (8.4s avg)
-   Cálculo      ██████████░░░░░░░░░░ 50% (7.8s avg)
-   Escenario    ████████░░░░░░░░░░░░ 40% (8.6s avg)
-   Indicadores  ███░░░░░░░░░░░░░░░░░ 19% (8.0s avg)
-   Patrones     ██████████░░░░░░░░░░ 50% (8.5s avg)
-   Riesgo       █████████████░░░░░░░ 67% (8.5s avg)
+By category:
+   Concepts     ########------------ 40% (8.4s avg)
+   Calculation  ##########---------- 50% (7.8s avg)
+   Scenario     ########------------ 40% (8.6s avg)
+   Indicators   ####---------------- 19% (8.0s avg)
+   Patterns     ##########---------- 50% (8.5s avg)
+   Risk         #############------- 67% (8.5s avg)
 
-💻 Recursos del sistema:
-   RAM usada: 3720 MB
-   RAM disponible: 4032 MB
+System resources:
+   RAM used: 3720 MB
+   RAM available: 4032 MB
    CPU load: 3.54
    llama-server RAM: 1292.2 MB
    llama-server CPU: 280.0%
 
-💾 Resultados guardados en: benchmark_results.json
-   (Corre después de destilar para comparar)
+Results saved to: benchmark_results.json
+(Run again after distillation to compare)
 ```
 
-| Pregunta | Respuesta | Correcto? |
-|----------|-----------|-----------|
-| ¿Qué es un stop-loss? | "eliminar pérdidas futuras... prohíbe operaciones" | ✗ Vago e impreciso |
-| RSI:28 + MACD al alza + soporte | No dice "sobreventa" claramente | ✗ Mediocre |
-| Ganancia: compra $50, venta $57 | Dijo 8% (correcto: 14%) | ✗ Incorrecto |
+## 6. Distillation workflow
 
-**Velocidad**: ~30 tok/s en CPU (Intel i7 + Quadro T2000)
-
-## 6. Destilación con Claude
-
-Genera un dataset de trading de alta calidad usando Claude como maestro:
+Generate a trading dataset with Claude:
 
 ```bash
 pip install anthropic
@@ -170,41 +156,41 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 python3 distill_with_claude.py
 ```
 
-Genera 100 ejemplos en `trading_distillation_claude.jsonl`. Costo estimado: ~$2-3 USD.
+This generates `trading_distillation_claude.jsonl`.
 
-## Parámetros útiles
+## Useful parameters
 
-| Parámetro | Qué hace | Recomendado |
-|-----------|----------|-------------|
-| `-c` | Ventana de contexto (tokens) | `1024` para Pi/VM, `2048` para laptop |
-| `--threads` | Hilos de CPU | Número de cores de tu CPU |
-| `-ngl` | Capas en GPU | `99` (todas) o no ponerlo para CPU-only |
-| `--temp` | Temperatura (creatividad) | `0.7` para trading |
-| `-n` | Máximo tokens a generar | `256` para respuestas cortas |
-| `--reasoning` | Modo thinking | `off` para desactivar |
+| Parameter | Purpose | Recommended |
+|-----------|---------|-------------|
+| `-c` | Context window (tokens) | `1024` for Pi/VM, `2048` for laptop |
+| `--threads` | CPU threads | Number of CPU cores |
+| `-ngl` | Layers on GPU | `99` (all) or omit for CPU-only |
+| `--temp` | Temperature | `0.7` for trading |
+| `-n` | Max generated tokens | `256` for short answers |
+| `--reasoning` | Thinking mode | `off` to disable |
 
-## Hardware mínimo
+## Minimum hardware
 
-| Dispositivo | RAM | Funciona | Velocidad aprox. |
-|-------------|-----|----------|-------------------|
-| Raspberry Pi 4 (4GB) | 4 GB | Sí (contexto 512) | ~8 tok/s |
-| Raspberry Pi 5 (8GB) | 8 GB | Sí | ~15-20 tok/s |
-| Laptop sin GPU | 4+ GB | Sí | ~15-25 tok/s |
-| Laptop con GPU (4GB VRAM) | 8 GB | Sí, con `-ngl 99` | ~30-50 tok/s |
-| Oracle Cloud Free (24GB ARM) | 24 GB | Sí, sobrado | ~10-15 tok/s |
+| Device | RAM | Works | Approx speed |
+|--------|-----|-------|--------------|
+| Raspberry Pi 4 (4GB) | 4 GB | Yes (context 512) | ~8 tok/s |
+| Raspberry Pi 5 (8GB) | 8 GB | Yes | ~15-20 tok/s |
+| Laptop without GPU | 4+ GB | Yes | ~15-25 tok/s |
+| Laptop with GPU (4GB VRAM) | 8 GB | Yes, with `-ngl 99` | ~30-50 tok/s |
+| Oracle Cloud Free (24GB ARM) | 24 GB | Yes | ~10-15 tok/s |
 
-## Portabilidad
+## Portability
 
-| Archivo | Portable |
-|---------|----------|
-| `qwen3.5-0.8b-q4.gguf` | ✓ Universal — cualquier OS y arquitectura |
-| `llama-cli` / `llama-server` | ✗ Solo Linux x86_64 (recompilar en otros sistemas) |
+| File | Portable |
+|------|----------|
+| `qwen3.5-0.8b-q4.gguf` | Yes, OS/architecture-independent |
+| `llama-cli` / `llama-server` | No, Linux x86_64 build only |
 
 ## Troubleshooting
 
 **Error: `libmtmd.so.0: cannot open shared object file`**
 
-Recompilar con linking estático:
+Rebuild with static linking:
 
 ```bash
 cd llama.cpp
@@ -213,10 +199,10 @@ cmake -B build -DBUILD_SHARED_LIBS=OFF
 cmake --build build -j$(nproc)
 ```
 
-**Modelo entra en loop de thinking infinito**
+**Model gets stuck in reasoning loops**
 
-Usar `--reasoning off` al iniciar llama-cli o llama-server.
+Start with `--reasoning off`.
 
-**Respuestas vacías en la API**
+**Empty API responses**
 
-El thinking se come los tokens. Reiniciar el servidor con `--reasoning off`.
+Restart `llama-server` with `--reasoning off`.
